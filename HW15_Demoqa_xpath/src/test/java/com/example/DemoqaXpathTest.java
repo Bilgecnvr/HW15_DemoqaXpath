@@ -31,11 +31,12 @@ public class DemoqaXpathTest {
         wait.until(ExpectedConditions.elementToBeClickable(
                 By.xpath("//li[@id='item-4']"))).click();
 
+        // ID yerine text kullanıyoruz
         wait.until(ExpectedConditions.elementToBeClickable(
-                By.xpath("//button[@id='dynamicClickButton']"))).click();
+                By.xpath("//button[text()='Click Me']"))).click();
 
         WebElement msg = wait.until(ExpectedConditions.visibilityOfElementLocated(
-                By.xpath("//p[@id='dynamicClickMessage']")));
+                By.xpath("//p[contains(@id,'ClickMessage')]")));
 
         Assert.assertTrue(msg.getText().contains("dynamic click"));
     }
